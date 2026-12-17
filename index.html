@@ -63,7 +63,11 @@ nav:not(.scrolled) .links a:not(.btn){color:rgba(255,255,255,.9)}
 /* HERO */
 .hero{height:100vh;min-height:620px;position:relative;display:flex;align-items:flex-end;padding:0 0 12vh}
 .hero-bg{position:absolute;inset:0;z-index:-1}
-.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,.25) 40%,rgba(14,14,14,1) 100%)}
+.hero-bg img{object-position:58% 50%}
+.hero-bg::after{content:"";position:absolute;inset:0;background:
+  linear-gradient(90deg,rgba(0,0,0,.72) 0%,rgba(0,0,0,.45) 38%,rgba(0,0,0,0) 70%),
+  linear-gradient(180deg,rgba(0,0,0,.30) 0%,rgba(0,0,0,.05) 35%,rgba(0,0,0,.15) 70%,rgba(14,14,14,.9) 94%,rgba(14,14,14,1) 100%)}
+@media(max-width:700px){.hero-bg img{object-position:62% 50%}.hero-bg::after{background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,.35) 40%,rgba(14,14,14,.92) 75%,rgba(14,14,14,1) 100%)}}
 .hero h1{font-size:clamp(2.6rem,7vw,5.6rem);max-width:900px}
 .hero h1 em{color:var(--accent)}
 .hero p{color:#d8d4cc;max-width:520px;margin:1.4rem 0 2.2rem;font-size:1.05rem}
@@ -198,7 +202,7 @@ footer{border-top:1px solid var(--line);padding:36px 0;font-size:.85rem;color:va
 <!-- ================= HERO ================= -->
 <header class="hero">
   <!-- HERO PHOTO: replace with your strongest landscape shot, e.g. images/hero.jpg -->
-  <div class="hero-bg"><img src="https://picsum.photos/seed/muurhero/2400/1500" alt="Muurpapier Media hero photo"></div>
+  <div class="hero-bg"><img src="images/hero.jpg" alt="View from the stage over a performer to a festival crowd waving a South African flag and a heart flag" fetchpriority="high"></div>
   <div class="wrap">
     <p class="eyebrow">Photography · Video · Content</p>
     <h1>Stories worth putting <em>on the wall.</em></h1>
