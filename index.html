@@ -46,6 +46,11 @@ section{padding:110px 0}
 /* NAV */
 nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:.3s}
 nav.scrolled{background:rgba(14,14,14,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+/* soft dark gradient behind the menu while it sits on the hero photo */
+nav::before{content:"";position:absolute;left:0;right:0;top:0;height:150px;background:linear-gradient(180deg,rgba(0,0,0,.7) 0%,rgba(0,0,0,.35) 55%,rgba(0,0,0,0) 100%);z-index:-1;pointer-events:none;transition:opacity .3s}
+nav.scrolled::before{opacity:0}
+nav:not(.scrolled) .logo,nav:not(.scrolled) .links a:not(.btn){text-shadow:0 1px 8px rgba(0,0,0,.55)}
+nav:not(.scrolled) .links a:not(.btn){color:rgba(255,255,255,.9)}
 .nav-in{display:flex;align-items:center;justify-content:space-between;height:76px}
 .logo{font-family:"Playfair Display",serif;font-size:1.4rem;letter-spacing:.02em}
 .logo span{color:var(--accent);font-style:italic}
