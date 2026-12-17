@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muurpapier Media | Photography & Video</title>
+<meta name="description" content="Muurpapier Media: photography, video and content creation for businesses and people in Stellenbosch and the Western Cape.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   EASY EDITS
+   - Colours: change the values below
+   - Text: search for the words you want to change
+   - Photos: put your files in the /images folder and replace
+     the picsum.photos links with images/your-file.jpg
+   ============================================================ */
+:root{
+  --bg:#0e0e0e;
+  --bg-2:#161616;
+  --text:#f2efe9;
+  --muted:#a29e96;
+  --accent:#d9b779;      /* warm gold, change to your brand colour */
+  --line:rgba(255,255,255,.08);
+  --radius:14px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;font-weight:300;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1200px,92%);margin:0 auto}
+h1,h2,h3{font-family:"Playfair Display",serif;font-weight:500;line-height:1.15}
+.eyebrow{font-size:.75rem;letter-spacing:.25em;text-transform:uppercase;color:var(--accent);margin-bottom:1rem}
+section{padding:110px 0}
+.section-head{max-width:640px;margin-bottom:56px}
+.section-head h2{font-size:clamp(2rem,4vw,3rem)}
+.section-head p{color:var(--muted);margin-top:1rem}
+.btn{display:inline-block;padding:14px 28px;border-radius:999px;font-weight:500;font-size:.9rem;transition:.25s}
+.btn-gold{background:var(--accent);color:#111}
+.btn-gold:hover{filter:brightness(1.08);transform:translateY(-2px)}
+.btn-line{border:1px solid rgba(255,255,255,.3)}
+.btn-line:hover{border-color:var(--text)}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:.3s}
+nav.scrolled{background:rgba(14,14,14,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:76px}
+.logo{font-family:"Playfair Display",serif;font-size:1.4rem;letter-spacing:.02em}
+.logo span{color:var(--accent);font-style:italic}
+.links{display:flex;gap:32px;font-size:.88rem;align-items:center}
+.links a:not(.btn){color:var(--muted);transition:.2s}
+.links a:not(.btn):hover{color:var(--text)}
+.links .btn{padding:10px 20px}
+.burger{display:none;background:none;border:0;color:var(--text);font-size:1.6rem;cursor:pointer}
+
+/* HERO */
+.hero{height:100vh;min-height:620px;position:relative;display:flex;align-items:flex-end;padding:0 0 12vh}
+.hero-bg{position:absolute;inset:0;z-index:-1}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,.25) 40%,rgba(14,14,14,1) 100%)}
+.hero h1{font-size:clamp(2.6rem,7vw,5.6rem);max-width:900px}
+.hero h1 em{color:var(--accent)}
+.hero p{color:#d8d4cc;max-width:520px;margin:1.4rem 0 2.2rem;font-size:1.05rem}
+.hero .ctas{display:flex;gap:14px;flex-wrap:wrap}
+
+/* WORK */
+.filters{display:flex;gap:10px;margin-bottom:32px;flex-wrap:wrap}
+.filters button{background:none;border:1px solid var(--line);color:var(--muted);padding:9px 20px;border-radius:999px;cursor:pointer;font:inherit;font-size:.85rem;transition:.2s}
+.filters button.active,.filters button:hover{border-color:var(--accent);color:var(--text)}
+.grid{columns:3 300px;column-gap:16px}
+.item{break-inside:avoid;margin-bottom:16px;border-radius:var(--radius);overflow:hidden;position:relative;cursor:pointer;background:var(--bg-2)}
+.item img{height:auto;transition:transform .6s ease}
+.item:hover img{transform:scale(1.04)}
+.item .cap{position:absolute;left:0;right:0;bottom:0;padding:18px;background:linear-gradient(transparent,rgba(0,0,0,.75));font-size:.85rem;opacity:0;transition:.3s}
+.item:hover .cap{opacity:1}
+.item .play{position:absolute;inset:0;display:grid;place-items:center}
+.item .play span{width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.9);display:grid;place-items:center;color:#111;font-size:1.3rem;padding-left:4px}
+.item.hide{display:none}
+
+/* LIGHTBOX */
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.94);z-index:100;display:none;align-items:center;justify-content:center;padding:4vh 4vw}
+.lb.open{display:flex}
+.lb img{max-width:100%;max-height:92vh;width:auto;height:auto;object-fit:contain;border-radius:6px}
+.lb button{position:absolute;top:20px;right:26px;background:none;border:0;color:#fff;font-size:2.2rem;cursor:pointer}
+
+/* SERVICES */
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.service{background:var(--bg);padding:36px 30px}
+.service .num{color:var(--accent);font-size:.8rem;letter-spacing:.2em}
+.service h3{font-size:1.4rem;margin:14px 0 10px}
+.service p{color:var(--muted);font-size:.93rem}
+
+/* PACKAGES */
+#packages{background:var(--bg-2)}
+.packs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+.pack{border:1px solid var(--line);border-radius:var(--radius);padding:38px 32px;display:flex;flex-direction:column;background:var(--bg)}
+.pack.featured{border-color:var(--accent);position:relative}
+.pack.featured::before{content:"Most popular";position:absolute;top:-12px;left:32px;background:var(--accent);color:#111;font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:4px 12px;border-radius:999px}
+.pack h3{font-size:1.6rem}
+.pack .price{font-size:2rem;font-family:"Playfair Display",serif;margin:16px 0 4px}
+.pack .price small{font-family:Inter;font-size:.85rem;color:var(--muted)}
+.pack .for{color:var(--muted);font-size:.9rem;margin-bottom:24px}
+.pack ul{list-style:none;margin-bottom:32px;flex:1}
+.pack li{padding:9px 0;border-bottom:1px solid var(--line);font-size:.93rem;display:flex;gap:10px}
+.pack li::before{content:"✓";color:var(--accent)}
+.pack .btn{text-align:center}
+
+/* REVIEWS */
+.reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+.review{border:1px solid var(--line);border-radius:var(--radius);padding:32px}
+.stars{color:var(--accent);letter-spacing:3px;margin-bottom:14px}
+.review p{font-family:"Playfair Display",serif;font-style:italic;font-size:1.12rem;line-height:1.5}
+.review .who{margin-top:20px;font-size:.85rem;color:var(--muted)}
+.review-cta{margin-top:36px;text-align:center}
+
+/* ABOUT */
+.about{display:grid;grid-template-columns:1fr 1.1fr;gap:70px;align-items:center}
+.about .pic{aspect-ratio:4/5;border-radius:var(--radius);overflow:hidden}
+.about h2{font-size:clamp(2rem,4vw,3rem);margin-bottom:1.4rem}
+.about p{color:var(--muted);margin-bottom:1.1rem}
+.stats{display:flex;gap:40px;margin-top:2rem}
+.stats b{display:block;font-family:"Playfair Display",serif;font-size:2rem;font-weight:500;color:var(--text)}
+.stats span{font-size:.8rem;color:var(--muted)}
+
+/* CONTACT */
+.contact{text-align:center;max-width:720px;margin:0 auto}
+.contact h2{font-size:clamp(2.2rem,5vw,3.8rem)}
+.contact p{color:var(--muted);margin:1.2rem auto 2.4rem}
+.contact .ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+/* FOOTER */
+footer{border-top:1px solid var(--line);padding:36px 0;font-size:.85rem;color:var(--muted)}
+.foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+.foot .social{display:flex;gap:22px}
+.foot a:hover{color:var(--text)}
+
+/* REVEAL ANIMATION */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* MOBILE */
+@media(max-width:860px){
+  .links{position:fixed;inset:76px 0 auto 0;background:var(--bg);flex-direction:column;padding:30px;gap:22px;border-bottom:1px solid var(--line);display:none}
+  .links.open{display:flex}
+  .burger{display:block}
+  .about{grid-template-columns:1fr;gap:40px}
+  section{padding:80px 0}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= NAVIGATION ================= -->
+<nav id="nav">
+  <div class="wrap nav-in">
+    <!-- Swap this text for your hand-drawn logo: <img src="images/logo.png" alt="Muurpapier" style="height:40px;width:auto"> -->
+    <a href="#" class="logo">Muurpapier <span>Media</span></a>
+    <button class="burger" id="burger" aria-label="Menu">☰</button>
+    <div class="links" id="links">
+      <a href="#work">Work</a>
+      <a href="#services">Services</a>
+      <a href="#packages">Packages</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#about">About</a>
+      <!-- Change this link to your Pixieset / Pixpa gallery address -->
+      <a href="https://gallery.muurpapiermedia.co.za" target="_blank">Client Gallery</a>
+      <a href="#contact" class="btn btn-gold">Book a shoot</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <!-- HERO PHOTO: replace with your strongest landscape shot, e.g. images/hero.jpg -->
+  <div class="hero-bg"><img src="https://picsum.photos/seed/muurhero/2400/1500" alt="Muurpapier Media hero photo"></div>
+  <div class="wrap">
+    <p class="eyebrow">Photography · Video · Content</p>
+    <h1>Stories worth putting <em>on the wall.</em></h1>
+    <p>Photography, video and social content for brands, businesses and the moments that matter. Based in Stellenbosch, working across the Western Cape.</p>
+    <div class="ctas">
+      <a href="#work" class="btn btn-gold">View my work</a>
+      <a href="#packages" class="btn btn-line">See packages</a>
+    </div>
+  </div>
+</header>
+
+<!-- ================= WORK / PORTFOLIO ================= -->
+<section id="work">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Selected work</p>
+      <h2>Portfolio</h2>
+      <p>A selection of recent shoots for businesses, brands and people.</p>
+    </div>
+
+    <div class="filters reveal">
+      <button class="active" data-f="all">All</button>
+      <button data-f="brand">Brands</button>
+      <button data-f="people">People</button>
+      <button data-f="food">Food</button>
+      <button data-f="video">Video</button>
+    </div>
+
+    <!--
+      HOW TO ADD A PHOTO:
+      Copy one <div class="item ..."> block, change the image link and the caption.
+      data-cat must be one of: brand, people, food, video
+      For a video: link the block to YouTube/Vimeo (see the video examples).
+    -->
+    <div class="grid" id="grid">
+      <div class="item" data-cat="brand"><img src="https://picsum.photos/seed/mp1/900/1200" alt="" loading="lazy"><div class="cap">Brand shoot · Client name</div></div>
+      <div class="item" data-cat="people"><img src="https://picsum.photos/seed/mp2/900/600" alt="" loading="lazy"><div class="cap">Proposal shoot · Beach</div></div>
+      <a class="item" data-cat="video" href="https://www.youtube.com/" target="_blank"><img src="https://picsum.photos/seed/mp3/900/1100" alt="" loading="lazy"><div class="play"><span>▶</span></div><div class="cap">Promo reel · Client name</div></a>
+      <div class="item" data-cat="food"><img src="https://picsum.photos/seed/mp4/900/900" alt="" loading="lazy"><div class="cap">Food photography · Caterer</div></div>
+      <div class="item" data-cat="brand"><img src="https://picsum.photos/seed/mp5/900/650" alt="" loading="lazy"><div class="cap">Studio shoot · Gym</div></div>
+      <div class="item" data-cat="people"><img src="https://picsum.photos/seed/mp6/900/1250" alt="" loading="lazy"><div class="cap">Portrait session</div></div>
+      <div class="item" data-cat="food"><img src="https://picsum.photos/seed/mp7/900/700" alt="" loading="lazy"><div class="cap">Menu photography</div></div>
+      <a class="item" data-cat="video" href="https://www.youtube.com/" target="_blank"><img src="https://picsum.photos/seed/mp8/900/600" alt="" loading="lazy"><div class="play"><span>▶</span></div><div class="cap">Social content · Reels</div></a>
+      <div class="item" data-cat="brand"><img src="https://picsum.photos/seed/mp9/900/1150" alt="" loading="lazy"><div class="cap">Product shoot · Caps</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="lb" id="lb"><button id="lbClose" aria-label="Close">×</button><img id="lbImg" alt=""></div>
+
+<!-- ================= SERVICES ================= -->
+<section id="services">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">What I do</p>
+      <h2>Services</h2>
+    </div>
+    <div class="services reveal">
+      <div class="service"><p class="num">01</p><h3>Photography</h3><p>Brand, product, food, portrait and event photography, edited to a consistent, premium look.</p></div>
+      <div class="service"><p class="num">02</p><h3>Video &amp; Reels</h3><p>Short-form reels, promo videos and behind-the-scenes content made for Instagram and TikTok.</p></div>
+      <div class="service"><p class="num">03</p><h3>Content Creation</h3><p>Monthly content plans, shoots and edits that keep your social media consistent.</p></div>
+      <div class="service"><p class="num">04</p><h3>Marketing</h3><p>Content strategy and social ads that help your business reach new clients.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PACKAGES ================= -->
+<!-- Fill in your own package names, what's included and prices -->
+<section id="packages">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Packages</p>
+      <h2>Choose what fits</h2>
+      <p>Every package includes professional editing and delivery through a private online gallery where you can view and download everything.</p>
+    </div>
+    <div class="packs">
+      <div class="pack reveal">
+        <h3>Single Shoot</h3>
+        <p class="price">R ____ <small>/ shoot</small></p>
+        <p class="for">For a once-off session: portraits, events or a product launch.</p>
+        <ul>
+          <li>Up to __ hours on location</li>
+          <li>__ edited high-resolution photos</li>
+          <li>Private online gallery</li>
+          <li>Delivered within __ days</li>
+        </ul>
+        <a class="btn btn-line wa" data-pkg="Single Shoot" href="#">Enquire on WhatsApp</a>
+      </div>
+      <div class="pack featured reveal">
+        <h3>Content Retainer</h3>
+        <p class="price">R ____ <small>/ month</small></p>
+        <p class="for">For businesses that want fresh content every week.</p>
+        <ul>
+          <li>Monthly content plan</li>
+          <li>__ shoot days per month</li>
+          <li>__ photos and __ reels per month</li>
+          <li>Posting-ready edits</li>
+          <li>Private online gallery</li>
+        </ul>
+        <a class="btn btn-gold wa" data-pkg="Content Retainer" href="#">Enquire on WhatsApp</a>
+      </div>
+      <div class="pack reveal">
+        <h3>Photo + Video</h3>
+        <p class="price">R ____ <small>/ project</small></p>
+        <p class="for">For campaigns, launches and special moments that need both.</p>
+        <ul>
+          <li>Photography and videography</li>
+          <li>__ edited photos</li>
+          <li>__-second highlight / promo video</li>
+          <li>Private online gallery</li>
+        </ul>
+        <a class="btn btn-line wa" data-pkg="Photo + Video" href="#">Enquire on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= REVIEWS ================= -->
+<!-- Replace these placeholders with real client reviews (with their permission), e.g. copied from your Google reviews -->
+<section id="reviews">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Kind words</p>
+      <h2>What clients say</h2>
+    </div>
+    <div class="reviews">
+      <div class="review reveal"><div class="stars">★★★★★</div><p>“Client review #1 goes here. Paste a real review from a client.”</p><p class="who">Client name · Business</p></div>
+      <div class="review reveal"><div class="stars">★★★★★</div><p>“Client review #2 goes here. Paste a real review from a client.”</p><p class="who">Client name · Business</p></div>
+      <div class="review reveal"><div class="stars">★★★★★</div><p>“Client review #3 goes here. Paste a real review from a client.”</p><p class="who">Client name · Business</p></div>
+    </div>
+    <div class="review-cta reveal">
+      <!-- Replace # with your Google Business Profile review link -->
+      <a href="#" class="btn btn-line" target="_blank">Worked with me? Leave a Google review</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section id="about" style="background:var(--bg-2)">
+  <div class="wrap about">
+    <!-- Replace with a photo of you -->
+    <div class="pic reveal"><img src="https://picsum.photos/seed/mpabout/900/1125" alt="Henko, founder of Muurpapier Media"></div>
+    <div class="reveal">
+      <p class="eyebrow">About</p>
+      <h2>Hi, I'm Henko.</h2>
+      <p>I started Muurpapier because I believe every business has a story worth showing, and that real, honest photos and videos do more for a brand than anything generic ever could.</p>
+      <p>From gyms and caterers to proposals on the beach, I plan, shoot and edit everything myself, so you get one person who knows your brand from start to finish.</p>
+      <div class="stats">
+        <div><b>__+</b><span>Shoots completed</span></div>
+        <div><b>__</b><span>Businesses served</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact">
+  <div class="wrap contact reveal">
+    <p class="eyebrow">Let's work together</p>
+    <h2>Ready to book a shoot?</h2>
+    <p>Tell me what you have in mind and I'll get back to you with ideas and a quote, usually within a day.</p>
+    <div class="ctas">
+      <a class="btn btn-gold wa" data-pkg="" href="#">WhatsApp me</a>
+      <!-- Change to your email -->
+      <a class="btn btn-line" href="mailto:hello@muurpapiermedia.co.za">hello@muurpapiermedia.co.za</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <p>© <span id="yr"></span> Muurpapier Media · Stellenbosch</p>
+    <div class="social">
+      <!-- Change to your Instagram handle -->
+      <a href="https://instagram.com/YOUR_HANDLE" target="_blank">Instagram</a>
+      <a href="https://gallery.muurpapiermedia.co.za" target="_blank">Client Gallery</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ===== YOUR WHATSAPP NUMBER =====
+   International format, no + or spaces. 082 123 4567 becomes 27821234567 */
+const WHATSAPP = "27XXXXXXXXX";
+
+document.querySelectorAll(".wa").forEach(a=>{
+  const pkg = a.dataset.pkg;
+  const msg = pkg ? `Hi Henko, I'm interested in the ${pkg} package from your website.`
+                  : `Hi Henko, I'd like to book a shoot.`;
+  a.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+  a.target = "_blank";
+});
+
+document.getElementById("yr").textContent = new Date().getFullYear();
+
+// nav background on scroll
+const nav = document.getElementById("nav");
+addEventListener("scroll",()=>nav.classList.toggle("scrolled",scrollY>40));
+
+// mobile menu
+const links = document.getElementById("links");
+document.getElementById("burger").onclick=()=>links.classList.toggle("open");
+links.querySelectorAll("a").forEach(a=>a.onclick=()=>links.classList.remove("open"));
+
+// portfolio filters
+document.querySelectorAll(".filters button").forEach(b=>{
+  b.onclick=()=>{
+    document.querySelectorAll(".filters button").forEach(x=>x.classList.remove("active"));
+    b.classList.add("active");
+    const f=b.dataset.f;
+    document.querySelectorAll("#grid .item").forEach(i=>{
+      i.classList.toggle("hide", f!=="all" && i.dataset.cat!==f);
+    });
+  };
+});
+
+// lightbox for photos
+const lb=document.getElementById("lb"), lbImg=document.getElementById("lbImg");
+document.querySelectorAll("#grid div.item").forEach(i=>{
+  i.onclick=()=>{lbImg.src=i.querySelector("img").src;lb.classList.add("open")};
+});
+lb.onclick=e=>{if(e.target!==lbImg)lb.classList.remove("open")};
+addEventListener("keydown",e=>{if(e.key==="Escape")lb.classList.remove("open")});
+
+// fade-in on scroll
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
