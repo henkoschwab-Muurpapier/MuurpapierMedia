@@ -134,6 +134,25 @@ nav:not(.scrolled) .links a:not(.btn){color:rgba(255,255,255,.9)}
 .contact p{color:var(--muted);margin:1.2rem auto 2.4rem}
 .contact .ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
 
+/* CONTACT FORM */
+.cform{max-width:720px;margin:56px auto 0;text-align:left;background:var(--bg-2);border:1px solid var(--line);border-radius:var(--radius);padding:40px 36px}
+.cform h3{font-size:1.6rem;margin-bottom:6px}
+.cform .sub{color:var(--muted);font-size:.92rem;margin-bottom:28px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.field{display:flex;flex-direction:column;gap:8px;margin-bottom:18px}
+.field label{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.field input,.field select,.field textarea{background:var(--bg);border:1px solid rgba(255,255,255,.14);border-radius:10px;color:var(--text);font:inherit;font-size:.95rem;padding:13px 14px;transition:border-color .2s}
+.field textarea{min-height:130px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--accent)}
+.field select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 20px) 55%,calc(100% - 15px) 55%;background-size:5px 5px;background-repeat:no-repeat}
+.cform button{border:0;cursor:pointer;width:100%;font:inherit;font-weight:500;margin-top:6px}
+.cform button:disabled{opacity:.6;cursor:wait}
+.fmsg{margin-top:16px;font-size:.92rem;text-align:center;display:none}
+.fmsg.ok{display:block;color:#9fd49b}
+.fmsg.err{display:block;color:#e79a8f}
+.hp{display:none}
+@media(max-width:600px){.frow{grid-template-columns:1fr}.cform{padding:30px 22px}}
+
 /* FOOTER */
 footer{border-top:1px solid var(--line);padding:36px 0;font-size:.85rem;color:var(--muted)}
 .foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
@@ -362,6 +381,40 @@ footer{border-top:1px solid var(--line);padding:36px 0;font-size:.85rem;color:va
       <a class="btn btn-line" href="mailto:hello@muurpapiermedia.co.za">hello@muurpapiermedia.co.za</a>
     </div>
   </div>
+
+  <!-- CONTACT FORM: messages are emailed to you by Web3Forms (web3forms.com) -->
+  <form class="cform reveal" id="cform">
+    <!-- Paste your Web3Forms access key here -->
+    <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY">
+    <input type="hidden" name="subject" value="New shoot enquiry from muurpapiermedia.co.za">
+    <input type="hidden" name="from_name" value="Muurpapier Media website">
+    <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
+
+    <h3>Rather have me contact you?</h3>
+    <p class="sub">Leave your details and tell me about the shoot. I'll get back to you within a day.</p>
+
+    <div class="frow">
+      <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" type="text" required placeholder="Your name"></div>
+      <div class="field"><label for="f-phone">Phone number</label><input id="f-phone" name="phone" type="tel" required placeholder="082 123 4567"></div>
+    </div>
+    <div class="frow">
+      <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" required placeholder="you@example.com"></div>
+      <div class="field"><label for="f-type">Type of shoot</label>
+        <select id="f-type" name="shoot_type" required>
+          <option value="" disabled selected>Choose one</option>
+          <option>Single Shoot</option>
+          <option>Photo + Video</option>
+          <option>Content Retainer (business)</option>
+          <option>Custom Shoot</option>
+          <option>Not sure yet</option>
+        </select>
+      </div>
+    </div>
+    <div class="field"><label for="f-msg">Tell me about your shoot</label><textarea id="f-msg" name="message" required placeholder="What are you looking for? Date, location, ideas, anything that helps."></textarea></div>
+
+    <button type="submit" class="btn btn-gold" id="fbtn">Send enquiry</button>
+    <p class="fmsg" id="fmsg"></p>
+  </form>
 </section>
 
 <footer>
@@ -419,6 +472,26 @@ document.querySelectorAll("#grid div.item").forEach(i=>{
 });
 lb.onclick=e=>{if(e.target!==lbImg)lb.classList.remove("open")};
 addEventListener("keydown",e=>{if(e.key==="Escape")lb.classList.remove("open")});
+
+// contact form -> Web3Forms
+const cform=document.getElementById("cform"), fbtn=document.getElementById("fbtn"), fmsg=document.getElementById("fmsg");
+cform.addEventListener("submit",async e=>{
+  e.preventDefault();
+  fbtn.disabled=true; fbtn.textContent="Sending..."; fmsg.className="fmsg";
+  try{
+    const r=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Accept":"application/json"},body:new FormData(cform)});
+    const d=await r.json();
+    if(d.success){
+      cform.reset();
+      fmsg.textContent="Thank you! Your enquiry has been sent. I'll be in touch soon.";
+      fmsg.className="fmsg ok";
+    }else{throw new Error(d.message)}
+  }catch(err){
+    fmsg.textContent="Something went wrong. Please try again, or WhatsApp me instead.";
+    fmsg.className="fmsg err";
+  }
+  fbtn.disabled=false; fbtn.textContent="Send enquiry";
+});
 
 // fade-in on scroll
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
