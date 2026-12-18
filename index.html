@@ -68,7 +68,12 @@ nav:not(.scrolled) .links a:not(.btn){color:rgba(255,255,255,.9)}
 .hero-bg::after{content:"";position:absolute;inset:0;background:
   linear-gradient(90deg,rgba(0,0,0,.72) 0%,rgba(0,0,0,.45) 38%,rgba(0,0,0,0) 70%),
   linear-gradient(180deg,rgba(0,0,0,.30) 0%,rgba(0,0,0,.05) 35%,rgba(0,0,0,.15) 70%,rgba(14,14,14,.9) 94%,rgba(14,14,14,1) 100%)}
-@media(max-width:700px){.hero-bg img{object-position:62% 50%}.hero-bg::after{background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,.35) 40%,rgba(14,14,14,.92) 75%,rgba(14,14,14,1) 100%)}}
+@media(max-width:700px){
+  .hero{height:auto;min-height:0;display:block;padding:56svh 0 56px}
+  .hero-bg{bottom:auto;height:60svh}
+  .hero-bg img{object-position:63% 100%}
+  .hero-bg::after{background:linear-gradient(180deg,rgba(0,0,0,.45) 0%,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 72%,rgba(14,14,14,1) 100%)}
+}
 .hero h1{font-size:clamp(2.6rem,7vw,5.6rem);max-width:900px}
 .hero h1 em{color:var(--accent)}
 .hero p{color:#d8d4cc;max-width:520px;margin:1.4rem 0 2.2rem;font-size:1.05rem}
