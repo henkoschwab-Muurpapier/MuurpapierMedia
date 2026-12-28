@@ -201,7 +201,7 @@ footer{border-top:1px solid var(--line);padding:36px 0;font-size:.85rem;color:va
       <a href="#work">Work</a>
       <a href="#services">Services</a>
       <a href="#packages">Packages</a>
-      <!-- <a href="#reviews">Reviews</a> (hidden until reviews are in) -->
+      <a href="#reviews">Reviews</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
       <a href="https://muurpapiermedia.pixieset.com" target="_blank" rel="noopener">Client Gallery</a>
@@ -391,21 +391,25 @@ footer{border-top:1px solid var(--line);padding:36px 0;font-size:.85rem;color:va
 
 <!-- ================= REVIEWS ================= -->
 <!-- Replace these placeholders with real client reviews (with their permission), e.g. copied from your Google reviews -->
-<section id="reviews" hidden>
+<section id="reviews">
   <div class="wrap">
     <div class="section-head reveal">
       <p class="eyebrow">Kind words</p>
       <h2>What clients say</h2>
     </div>
-    <div class="reviews">
-      <div class="review reveal"><div class="stars">★★★★★</div><p>“Client review #1 goes here. Paste a real review from a client.”</p><p class="who">Client name · Business</p></div>
-      <div class="review reveal"><div class="stars">★★★★★</div><p>“Client review #2 goes here. Paste a real review from a client.”</p><p class="who">Client name · Business</p></div>
-      <div class="review reveal"><div class="stars">★★★★★</div><p>“Client review #3 goes here. Paste a real review from a client.”</p><p class="who">Client name · Business</p></div>
+    <!-- To add a review: copy one <div class="review"> block below -->
+    <div class="reviews" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr))">
+      <div class="review reveal" style="max-width:820px;margin:0 auto">
+        <p>“We had such an amazing experience with our Gouws Family photoshoot! From the moment we arrived, he was so friendly, welcoming and made everyone feel completely comfortable in front of the camera.</p>
+        <p style="margin-top:14px">He had fantastic ideas, was full of creativity and was willing to try absolutely any pose we suggested. He went above and beyond what we expected, putting in so much extra effort to make sure we got the most beautiful memories captured.</p>
+        <p style="margin-top:14px">For someone new to photography, he certainly has a natural talent and a wonderful way of working with people. We couldn’t have asked for a better experience!</p>
+        <p style="margin-top:14px">We would definitely recommend him to anyone looking for a photographer. Thank you for capturing such special memories for the Gouws family! ❤️”</p>
+        <p class="who" style="font-family:Inter,sans-serif;font-style:normal;font-size:.85rem;letter-spacing:.02em">The Gouws Family · Family shoot, December 2026</p>
+      </div>
     </div>
-    <div class="review-cta reveal">
-      <!-- Replace # with your Google Business Profile review link -->
-      <a href="#" class="btn btn-line" target="_blank">Worked with me? Leave a Google review</a>
-    </div>
+    <!-- GOOGLE REVIEW BUTTON (hidden until the Google review link is ready):
+    <div class="review-cta reveal"><a href="#" class="btn btn-line" target="_blank">Worked with me? Leave a Google review</a></div>
+    -->
   </div>
 </section>
 
